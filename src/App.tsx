@@ -42,6 +42,7 @@ import { AdminPanel } from './components/AdminPanel';
 import { AuthModal } from './components/AuthModal';
 import { BrandMark } from './components/BrandMark';
 import { CategoryIcon } from './components/CategoryIcon';
+import { Footer } from './components/Footer';
 import {
   ACCURACY_TAG_MAP,
   CATEGORIES,
@@ -1078,18 +1079,11 @@ export function App() {
         )}
       </main>
 
-      {/* Editorial Footer */}
-      <footer className="app-footer">
-        <div className="footer-inner">
-          <div className="footer-brand">
-            <BrandMark size={28} />
-            <span>FixMyCity</span>
-          </div>
-          <div className="footer-meta">
-            Open Civic Dispatch · Powered by Supabase &amp; OpenStreetMap
-          </div>
-        </div>
-      </footer>
+      <Footer
+        onNavigate={(tab) => setActiveTab(tab)}
+        onFilterCategory={jumpToCategory}
+        onOpenReport={() => setReportOpen(true)}
+      />
 
       {/* Scroll-to-top button */}
       <button

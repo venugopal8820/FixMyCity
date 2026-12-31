@@ -1801,21 +1801,27 @@ img {
   }
 }
 
-/* Editorial Footer */
+/* Editorial Multi-Column Footer */
 .app-footer {
   border-top: 2px solid var(--ink);
   background: var(--surface-tint);
-  padding: 28px 24px;
+  margin-top: 32px;
 }
 
-.footer-inner {
+.footer-grid {
   max-width: 1280px;
   margin: 0 auto;
+  padding: 44px 24px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 36px;
+}
+
+.footer-col {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
 }
 
 .footer-brand {
@@ -1823,16 +1829,136 @@ img {
   align-items: center;
   gap: 10px;
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.footer-mission {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  max-width: 340px;
+}
+
+.footer-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--forest-soft);
+  border: 1px solid var(--forest-border);
+  color: #214232;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.footer-heading {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink);
+}
+
+.footer-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--ink-secondary);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.16s ease, transform 0.16s var(--ease-out);
+}
+
+.footer-link:hover {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+.footer-link-accent {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-strong);
+  background: rgba(29, 27, 24, 0.03);
+}
+
+.footer-bottom-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .footer-meta {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   color: var(--ink-muted);
+}
+
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease,
+    transform 0.16s var(--ease-out);
+}
+
+.footer-back-top:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fffdf9;
+  transform: translateY(-1px);
 }
 
 /* Responsive */
@@ -1860,11 +1986,32 @@ img {
     border-top: 1px solid var(--border);
     padding-top: 8px;
   }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    padding: 36px 20px 28px;
+  }
+
+  .footer-col-brand {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 600px) {
   .main-container {
     padding: 18px 16px 60px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    padding: 32px 16px 24px;
+  }
+
+  .footer-bottom-inner {
+    padding: 14px 16px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .field-row,
