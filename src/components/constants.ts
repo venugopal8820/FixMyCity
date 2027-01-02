@@ -291,7 +291,25 @@ export const STATUS_MAP: Record<IssueStatus, StatusMeta> = Object.fromEntries(
   STATUSES.map((s) => [s.value, s])
 ) as Record<IssueStatus, StatusMeta>;
 
-export const DEFAULT_MAP_CENTER: [number, number] = [12.9716, 77.5946];
+export interface FocusAreaConfig {
+  name: string;
+  query: string;
+  center: [number, number];
+  radiusMeters: number;
+  /** Nominatim viewbox bias: [west, north, east, south] covering greater Hyderabad */
+  viewbox: string;
+}
+
+export const FOCUS_AREA: FocusAreaConfig = {
+  name: 'Meerpet',
+  query: 'Meerpet, Rangareddy, Telangana, India',
+  center: [17.32267, 78.53093],
+  radiusMeters: 1300,
+  /** Tight Nominatim viewbox bias: [west, north, east, south] matching trimmed Meerpet polygon */
+  viewbox: '78.516,17.337,78.541,17.312',
+};
+
+export const DEFAULT_MAP_CENTER: [number, number] = FOCUS_AREA.center;
 
 export function formatTicketCode(id: string): string {
   return `FMC-${id.replace(/-/g, '').slice(0, 4).toUpperCase()}`;

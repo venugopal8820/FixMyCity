@@ -25,7 +25,10 @@ import {
   DEFAULT_MAP_CENTER,
   formatFileSize,
 } from './constants';
+import { isPointInsideFocusArea } from '../lib/geocoding';
+import { MEERPET_BOUNDARY_GEOJSON } from '../lib/meerpetBoundary';
 import { LocationPickerMap } from './IssueMap';
+import { LocationSearchBar } from './LocationSearchBar';
 
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
@@ -397,7 +400,7 @@ export function ReportModal({
                   required
                   minLength={3}
                   maxLength={300}
-                  placeholder="MG Road, Bengaluru"
+                  placeholder="Meerpet Main Road, Hyderabad"
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                 />
@@ -439,6 +442,17 @@ export function ReportModal({
                   Use my location
                 </button>
               </div>
+              <LocationSearchBar
+                compact
+                placeholder="Search street or landmark in Meerpet…"
+                onSelect={(result) => {
+                  setLatitude(result.latitude);
+                  setLongitude(result.longitude);
+                  if (!address.trim()) {
+                    setAddress(result.shortName);
+                  }
+                }}
+              />
               <LocationPickerMap
                 latitude={latitude}
                 longitude={longitude}
@@ -450,6 +464,29 @@ export function ReportModal({
               <span className="field-hint">
                 Click the map or drag the pin to adjust coordinates.
               </span>
+              {!isPointInsideFocusArea(
+                latitude,
+                longitude,
+                MEERPET_BOUNDARY_GEOJSON
+              ) && (
+                <div
+                  className="alert"
+                  style={{
+                    background: '#FBF3DE',
+                    border: '1px solid #E5CFA0',
+                    borderLeft: '3px solid #C27D16',
+                    color: '#7C4F0A',
+                    fontSize: '0.8rem',
+                    padding: '8px 11px',
+                  }}
+                >
+                  <AlertCircle size={14} style={{ flexShrink: 0, marginTop: 1 }} />
+                  <span>
+                    This pin is outside the Meerpet Municipal boundary. Drag it
+                    inside the dashed border if your issue is in Meerpet.
+                  </span>
+                </div>
+              )}
               <div className="field-row" style={{ marginTop: 4 }}>
                 <div className="field">
                   <label className="field-label" htmlFor="issue-lat">
