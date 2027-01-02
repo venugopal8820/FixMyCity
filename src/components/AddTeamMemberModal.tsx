@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AlertCircle,
   KeyRound,
@@ -85,7 +86,7 @@ export function AddTeamMemberModal({
     }
   }
 
-  return (
+  return createPortal(
     <div
       className="modal-backdrop"
       role="dialog"
@@ -443,6 +444,7 @@ export function AddTeamMemberModal({
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

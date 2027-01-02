@@ -1509,9 +1509,9 @@ img {
   background: rgba(29, 27, 24, 0.56);
   backdrop-filter: blur(4px);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 20px;
+  padding: 24px 20px;
   overflow-y: auto;
   animation: fadeIn 0.18s ease-out;
 }
@@ -1526,12 +1526,13 @@ img {
 }
 
 .modal {
+  margin: auto 0;
   background: var(--surface);
   border: 1px solid var(--ink);
   border-radius: var(--radius-xs);
   width: 100%;
   max-width: 560px;
-  max-height: calc(100vh - 40px);
+  max-height: calc(100vh - 48px);
   overflow-y: auto;
   box-shadow: var(--shadow-lg), 8px 8px 0 rgba(29, 27, 24, 0.16);
   animation: modalIn 0.24s var(--ease-out);
